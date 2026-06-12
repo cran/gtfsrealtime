@@ -1,0 +1,30 @@
+[package]
+name = 'gtfsrealtime'
+publish = false
+version = '0.1.0'
+edition = '2021'
+rust-version = '1.88'
+
+[lib]
+crate-type = [ 'staticlib' ]
+name = 'gtfsrealtime'
+
+[dependencies]
+bytes = "1.11.0"
+bzip2 = "0.6.1"
+extendr-api = { version = "0.8.1", features = ["result_list"] }
+flate2 = "1.1.8"
+prost = "0.14.3"
+prost-types = "0.14.3"
+strum = "0.28.0"
+strum_macros = "0.28.0"
+ureq = "3.1.4"
+gtfsrt-macros = { path = "../gtfsrt-macros" }
+zip = "8.6.0"
+
+[profile.release]
+lto = true
+codegen-units = 1
+
+[build-dependencies]
+prost-build = "0.14.3"
